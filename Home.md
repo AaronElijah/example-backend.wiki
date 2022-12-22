@@ -1,11 +1,10 @@
 Welcome to the example-backend wiki!
 
-This repo was created for the expressed purpose of giving developers a playground to safely mess around with commitizen and other tools used for versioning the source code.
+This repo was created to give developers a playground to safely mess around with commitizen and other tools used for versioning the source code.
 
 You should try to break this repo! I encourage all the developers to attempt to find flaws in the flow. Deliberate mistakes are encouraged.
 
-Below is a guide which will walk you through the process, in excruciating detail, how to get a feature from a feature branch to `main` - and generate client libraries and get automatic versioning.
-
+Below is a guide which will walk you through the process, in excruciating detail, of how to get a feature from a feature branch to `main` - and generate client libraries and get automatic versioning.
 
 
 ### Feature branches
@@ -29,13 +28,13 @@ Make sure that the branch is pointing towards `develop`
 
 3. So far, nothing that you're not already familiar with. However, what if you want to make a review app for this branch and want a downstream service to consume a client library which would fit this PR.
 
-To create a feature client library, simply push up a git tag with the name specification "*.*.*".
+To create a feature client library, push up a git tag with the name specification "*.*.*".
 
 The convention for feature client libraries is that they are alpha releases. Hence use
 ```
 <latestproductionsemanticversion>-a.<featurebranchnamewithnodelimiters>.0
 ```
-For example based on the branch above, the git tag below would be ideal
+For example, based on the branch above, the git tag below would be ideal
 ```
 2.1.0-a.mynewfeaturebranch.0
 ```
@@ -43,6 +42,19 @@ For example based on the branch above, the git tag below would be ideal
 These other examples may not be good examples
 ```
 2.1.0-mynewfeaturebranch.0  # lacks the alpha local version specifier, what if you want to bulk delete all alpha git tags?
-2.1.0-a.0  # this could conflict with the other developers
-2.1.0-a.mynewfeaturebranch  # this lacks the local patch version, what if you want to push up a second client library for the feature branch? How will you tell them apart now or know which one is more recent?
+2.1.0-a.0                   # this could conflict with the other developers
+2.1.0-a.mynewfeaturebranch  # this lacks the local patch version, what if you want to push up a second client library for the feature branch? Could you tell them apart or know which one is more recent?
+```
+
+To generate a git tag for a local feature branch, 
+```bash
+git tag 2.1.0-a.mynewfeaturebranch.0
+```
+
+4. Let's say you make some changes and now amend your commit on the feature branch. Uh oh! Now the git tag `2.1.0-a.mynewfeaturebranch.0` points to a commit that no longer exists (you just changed the commit SHA when you amended it locally and pushed it up).
+
+You can still generate a second tag
+
+```bash
+git tag 2.1.0-a.mynewfeaturebranch.1
 ```
