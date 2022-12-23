@@ -1,0 +1,1 @@
+1. Merge in a feature branch in `develop`. Notice that you don't have to do anything and a client library is already generated. See [action](https://github.com/AaronElijah/example-backend/actions/workflows/develop.yml)
