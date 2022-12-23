@@ -58,3 +58,8 @@ You can still generate a second tag
 ```bash
 git tag 2.1.0-a.mynewfeaturebranch.1
 ```
+
+### Develop releases on client library
+
+1. Merge in a feature branch in `develop`. Notice that you don't have to do anything and a client library is already generated.
+
