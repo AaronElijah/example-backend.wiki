@@ -84,6 +84,18 @@ git push -u origin release/2022.12-01
 Note that technically a git tag will be created for that commit. However, it is not pushed during the action and hence is lost after the action ends. This is by design as the commit SHAs change on the merge into `main` - meaning that even if we did push the git tag, it would make no difference after the merge occurs.
 
 
-### 
+### Production 
+
+1. Merge release branch into main
+```bash
+git checkout release/2022.12-01
+gh pr merge -r -d
+```
+
+2. Notice a new [action](https://github.com/AaronElijah/example-backend/actions/workflows/main.yml) is made.
+
+3. This creates a new git tag which is pushed. 
+
+4. Furthermore a client library is generated and published - it has the same version as the git tag created in (3).
 
 
