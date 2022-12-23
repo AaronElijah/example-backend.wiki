@@ -14,7 +14,6 @@ Below is a guide which will walk you through the process, in excruciating detail
 
 ### Develop releases on client library
 
-1. Merge in a feature branch in `develop`. Notice that you don't have to do anything and a client library is already generated. See [action](https://github.com/AaronElijah/example-backend/actions/workflows/develop.yml)
 
 
 ### Automatic versioning
