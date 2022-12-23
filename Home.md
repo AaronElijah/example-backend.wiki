@@ -7,6 +7,7 @@ You should try to break this repo! I encourage all the developers to attempt to 
 Below is a guide which will walk you through the process, in excruciating detail, of how to get a feature from a feature branch to `main` - and generate client libraries and get automatic versioning.
 
 
+
 ### Feature branches
 
 1. Clone this repo and create a new feature branch with a stub file
@@ -59,7 +60,8 @@ You can still generate a second tag
 git tag 2.1.0-a.mynewfeaturebranch.1
 ```
 
-### Develop releases on client library
 
-1. Merge in a feature branch in `develop`. Notice that you don't have to do anything and a client library is already generated.
+### Develop releases on client library
+
+1. Merge in a feature branch in `develop`. Notice that you don't have to do anything and a client library is already generated. See [action](https://github.com/AaronElijah/example-backend/actions/workflows/develop.yml)
 
