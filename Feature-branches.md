@@ -17,7 +17,7 @@ Make sure that the branch is pointing towards `develop`
 
 3. So far, nothing that you're not already familiar with. However, what if you want to make a review app for this branch and want a downstream service to consume a client library which would fit this PR.
 
-To create a feature client library, push up a git tag with the name specification <major>.<minor>.<patch>-<alpha signifier>.<branch signifier>.<patch version within branch>.
+To create a feature client library, push up a git tag with the name specification {major}.{minor}.{patch}-{alpha signifier}.{branch signifier}.{patch version within branch}
 
 The convention for feature client libraries is that they are alpha releases. Hence use
 ```
